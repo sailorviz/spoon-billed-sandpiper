@@ -59,7 +59,14 @@ export function createBird(
 
         fontSize: 18,
 
-        fill: am5.color(0xffffff)
+        fill: am5.color(0xffffff),
+
+        // 允许文字换行
+        oversizedBehavior: "wrap",
+
+        // 限制文字宽度
+        maxWidth: 270,
+        textAlign: "start"
 
     });
 
@@ -67,7 +74,7 @@ export function createBird(
 
         fill: am5.color(0x222222),
 
-        fillOpacity: 1,
+        fillOpacity: 0.7,
 
         cornerRadiusTL: 12,
         cornerRadiusTR: 12,
@@ -78,9 +85,9 @@ export function createBird(
 
     const  bubbleContainer = am5.Container.new(root, {
 
-        dx: 70,
-
-        dy: -50,
+        dx: -410,
+        dy: -120,
+        width: 300,
 
         layout: root.verticalLayout,
 
@@ -110,15 +117,15 @@ export function createBird(
     
     const bubbleTail = am5.Graphics.new(root, {
 
-        dx: 90,
+        dx: -110,
 
-        dy: -40,
+        dy: -65,
 
         fill: am5.color(0x222222),
 
-        fillOpacity: 1,
+        fillOpacity: 0.7,
 
-        rotation: 90,
+        rotation: 270,
 
         svgPath: `
             M 0 0

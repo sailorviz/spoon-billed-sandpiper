@@ -6,6 +6,7 @@ import DistinctionBirds from "../sections/distinction/DistinctionBirds";
 
 import { distinctionTimeline as timelineData }  from "../utils/distinction/distinctionTimeline";
 
+import { extinctionText } from "../assets/narrative/extinction";
 
 
 export default function ScrollForDisdinctionTimeline({language}) {
@@ -98,36 +99,48 @@ export default function ScrollForDisdinctionTimeline({language}) {
 
 
     return (
-        <section 
-            ref={sectionRef} 
-            className="distinction-timeline"
-        >
+        <>
+            <section 
+                ref={sectionRef} 
+                className="distinction-timeline"
+            >
 
-            {timelineData.map((snapshot) => (
+                {timelineData.map((snapshot) => (
 
-                <div
-                    key={snapshot.year}
-                    className="distinction-snapshot"
-                >
+                    <div
+                        key={snapshot.year}
+                        className="distinction-snapshot"
+                    >
 
-                    <div className="distinction-trigger-step" />
+                        <div className="distinction-trigger-step" />
 
-                    <DistinctionBirds
-                        population={snapshot.population}
-                    />
+                        <DistinctionBirds
+                            population={snapshot.population}
+                        />
 
-                </div>
+                    </div>
 
-            ))}
+                ))}
 
 
-            {/* 只在 section 可见时显示 */}
-            {isVisible && (
-                <div className="distinction-time-marker">
-                    {timelineData[activeStep].year}
-                </div>
-            )}
+                {/* 只在 section 可见时显示 */}
+                {isVisible && (
+                    <div className="distinction-time-marker">
+                        {timelineData[activeStep].year}
+                    </div>
+                )}
 
-        </section>
+            </section>    
+
+            <div className="extinction-ending-text">
+                <p>{extinctionText[language].one}</p>
+            </div>
+
+            <div className="extinction-ending-text">
+                <p>{extinctionText[language].two}</p>
+            </div>            
+        </>
+
+
     );
 }

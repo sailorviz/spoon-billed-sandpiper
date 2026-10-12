@@ -100,7 +100,7 @@ export const keyBirds = [
 
         index: 13,
 
-        activeStep: 2,
+        activeStep: 3,
 
         identity: {
             metalRing: "KS18827",
@@ -182,7 +182,7 @@ export const keyBirds = [
 
         index: 24,
 
-        activeStep: 2,
+        activeStep: 3,
 
         identity: {
             metalRing: null,

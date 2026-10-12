@@ -57,7 +57,9 @@ export async function loadMigrationData(dataPath) {
         locationID: toNumber(d.record),
 
         location: d.location,
+        location_zh: d.location_zh,
         country: d.country,
+        country_zh: d.country_zh,
         type: d.type,
 
         // Coordinates

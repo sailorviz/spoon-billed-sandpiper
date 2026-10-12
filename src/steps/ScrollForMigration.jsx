@@ -3,12 +3,16 @@ import Migration from "../sections/migration/migration";
 import "../styles/migration.css"
 import { getNarrativeProgress } from "../utils/progress/getNarrativeProgress";
 
+import { migrationText } from "../assets/narrative/migration";
+
 export default function ScrollForMigration({language}) {
 
     const migrationRef = useRef(null);
     const sectionRef = useRef(null);
+    // const [birdId, setBirdId] =
+    //     useState("orangeK9");
     const [birdId, setBirdId] =
-        useState("orangeK9");
+        useState("KS18827");
 
     useEffect(() => {
 
@@ -34,20 +38,69 @@ export default function ScrollForMigration({language}) {
 
     }, []);
 
+    const handleBirdChange = (nextBirdId) => {
+        setBirdId(nextBirdId);
+
+        sectionRef.current?.scrollIntoView({
+            behavior: "instant",
+            block: "start",
+        });
+    };
+
     return (
+        <>
+            <div className="migration-ending-text">
+                <p>{migrationText[language].one}</p>
+            </div> 
 
-        <section ref={sectionRef} className="migration-section">
+            <div className="migration-ending-text">
+                <p>{migrationText[language].two}</p>
+            </div>  
 
-            <div className="migration-stickyContainer">
+            <div className="migration-ending-text">
+                <p>{migrationText[language].three}</p>
+            </div>                       
 
-                <Migration 
-                    birdId={birdId} 
-                    ref={migrationRef} 
-                />
+            <section ref={sectionRef} className="migration-section">
 
-            </div>
+                <div className="migration-stickyContainer">
+                    
+                    <div className="bird-selector">
+                        <button
+                            className={
+                                birdId === "KS18827"
+                                    ? "bird-selector-button is-active"
+                                    : "bird-selector-button"
+                            }
+                            onClick={() => handleBirdChange("KS18827")}
+                        >
+                            KS18827
+                        </button>
 
-        </section>
+                        <button
+                            className={
+                                birdId === "orangeK9"
+                                    ? "bird-selector-button is-active"
+                                    : "bird-selector-button"
+                            }
+                            onClick={() => handleBirdChange("orangeK9")}
+                        >
+                            Orange K9
+                        </button>
+                    </div>
+
+                    <Migration 
+                        key={birdId}
+                        birdId={birdId} 
+                        language={language}
+                        ref={migrationRef} 
+                    />
+
+                </div>
+
+            </section>        
+        </>
+
 
     );
 

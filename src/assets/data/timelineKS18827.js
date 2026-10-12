@@ -16,30 +16,31 @@ export const narrativeTimeline = [
 
 ];
 
-export const overviewTimeline = [
+// export const overviewTimeline = [
 
-    {
-        id: "intro",
+//     {
+//         id: "intro",
 
-        start: 0.00,
-        end: 0.35
-    },
+//         start: 0.00,
+//         end: 0.35
+//     },
 
-    {
-        id: "population",
+//     {
+//         id: "population",
 
-        start: 0.35,
-        end: 0.70
-    },
+//         start: 0.35,
+//         end: 0.70
+//     },
 
-    {
-        id: "decline",
+//     {
+//         id: "decline",
 
-        start: 0.70,
-        end: 1.00
-    }
+//         start: 0.70,
+//         end: 1.00
+//     }
 
-];
+// ];
+
 
 export const animationTimeline = [
 
@@ -49,7 +50,7 @@ export const animationTimeline = [
         type: "inspection",
 
         start: 0.00,
-        end: 0.15,
+        end: 0.08,
         
         locationID: 1
     },
@@ -59,11 +60,11 @@ export const animationTimeline = [
 
         type: "travel",
 
-        start: 0.15,
-        end: 0.35,
+        start: 0.08,
+        end: 0.16,
 
         from: 1,
-        to: 4
+        to: 2
     },
 
 
@@ -72,10 +73,10 @@ export const animationTimeline = [
 
         type: "inspection",
 
-        start: 0.35,
-        end: 0.5,
+        start: 0.16,
+        end: 0.2,
 
-        locationID: 4
+        locationID: 2
     },
 
     {
@@ -83,11 +84,11 @@ export const animationTimeline = [
 
         type: "travel",
 
-        start: 0.5,
-        end: 0.63,
+        start: 0.2,
+        end: 0.28,
 
-        from: 4,
-        to: 5
+        from: 2,
+        to: 3
     },
 
     {
@@ -95,10 +96,10 @@ export const animationTimeline = [
 
         type: "inspection",
 
-        start: 0.63,
-        end: 0.73,
+        start: 0.28,
+        end: 0.36,
 
-        locationID: 5
+        locationID: 3
     },
 
     {
@@ -106,11 +107,11 @@ export const animationTimeline = [
 
         type: "travel",
 
-        start: 0.73,
-        end: 0.85,
+        start: 0.36,
+        end: 0.46,
 
-        from: 5,
-        to: 6
+        from: 3,
+        to: 4
     },
 
     {
@@ -118,7 +119,53 @@ export const animationTimeline = [
 
         type: "inspection",
 
-        start: 0.85,
+        start: 0.46,
+        end: 0.54,
+
+        locationID: 4
+    },
+
+    {
+        id: "travel-4",
+
+        type: "travel",
+
+        start: 0.54,
+        end: 0.66,
+
+        from: 4,
+        to: 5
+    },
+
+    {
+        id: "inspection-5",
+
+        type: "inspection",
+
+        start: 0.66,
+        end: 0.74,
+
+        locationID: 5
+    },
+
+    {
+        id: "travel-5",
+
+        type: "travel",
+
+        start: 0.74,
+        end: 0.86,
+
+        from: 5,
+        to: 6
+    },
+
+    {
+        id: "inspection-6",
+
+        type: "inspection",
+
+        start: 0.86,
         end: 1,
 
         locationID: 6
@@ -127,98 +174,56 @@ export const animationTimeline = [
 ];
 
 export const annotationTimelines = {
-
     overview: [
-
-        {
-            id: "intro",
-            start: 0,
-            end: 0.35
-        },
-
-        {
-            id: "population",
-            start: 0.35,
-            end: 0.70
-        },
-
-        {
-            id: "decline",
-            start: 0.70,
-            end: 1
-        }
-
+        { id: "o1", start: 0, end: 0.35 },
+        { id: "o2", start: 0.35, end: 0.7 },
+        { id: "o3", start: 0.7, end: 1 }
     ],
 
-    // 1,4,6是locationID, 不是inspectionID。
     inspection: {
-
         1: [
-
-            {
-                id: "location",
-                start: 0.00,
-                end: 0.20
-            },
-
-            {
-                id: "habitat",
-                start: 0.20,
-                end: 0.65
-            },
-
-            {
-                id: "threat",
-                start: 0.65,
-                end: 1.00
-            }
-
+            { id: "a1", start: 0, end: 1 }
         ],
 
         4: [
-
-            {
-                id: "location",
-                start: 0.00,
-                end: 0.20
-            },
-
-            {
-                id: "habitat",
-                start: 0.20,
-                end: 0.65
-            },
-
-            {
-                id: "threat",
-                start: 0.65,
-                end: 1.00
-            }
-
+            { id: "a4", start: 0, end: 1 }
         ],
 
         6: [
-
-            {
-                id: "arrival",
-                start: 0.00,
-                end: 0.30
-            },
-
-            {
-                id: "food",
-                start: 0.30,
-                end: 0.70
-            },
-
-            {
-                id: "conservation",
-                start: 0.70,
-                end: 1.00
-            }
-
+            { id: "a6", start: 0, end: 1 }
         ]
-
     }
+};
 
+export const bubbleTimelines = {
+    1: [
+        { id: "ins11", start: 0, end: 0.5 },
+        { id: "ins12", start: 0.5, end: 1 }
+    ],
+
+    2: [
+        { id: "ins21", start: 0, end: 1 }
+    ],
+
+    3: [
+        { id: "ins31", start: 0, end: 0.5 },
+        { id: "ins32", start: 0.5, end: 1 }
+    ],
+
+    4: [
+        { id: "ins41", start: 0, end: 0.5 },
+        { id: "ins42", start: 0.5, end: 1 }
+    ],
+
+    5: [
+        { id: "ins51", start: 0, end: 0.5 },
+        { id: "ins52", start: 0.5, end: 1 }
+    ],
+
+    6: [
+        { id: "ins61", start: 0, end: 0.25 },
+        { id: "ins62", start: 0.25, end: 0.5 },
+        { id: "ins63", start: 0.5, end: 0.75 },
+        { id: "ins64", start: 0.75, end: 1 }
+    ]
 };

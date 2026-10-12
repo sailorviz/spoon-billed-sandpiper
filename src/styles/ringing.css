@@ -5,6 +5,11 @@
     height: auto;
 }
 
+.ringing-ending-text{
+    width: 60%;
+    margin-bottom: 30vh;
+}
+
 /* =========================
    BACKGROUND
 ========================= */

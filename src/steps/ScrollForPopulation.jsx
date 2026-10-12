@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import PopulationTimeline from "../sections/population/PopulationTimeline";
 import PopulationDeclineRate from "../sections/population/PopulationDeclineRate";
 import "../styles/population.css"
+import { populationText } from "../assets/narrative/population";
 
 export default function ScrollForPopulation({language}) {
 
@@ -13,9 +14,17 @@ export default function ScrollForPopulation({language}) {
 
         <section ref={sectionRef} className="population-section">
 
+            <div className="population-text">
+                <p>{populationText[language].one}</p>
+            </div>
+
             <PopulationTimeline 
                 ref={timelineRef} 
             />
+
+            <div className="population-text">
+                <p>{populationText[language].two}</p>
+            </div>
 
             <PopulationDeclineRate 
                 ref={declineRateRef} 

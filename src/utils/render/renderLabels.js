@@ -1,33 +1,75 @@
+import { getLabelText } from "../map/getLabelText";
+
+// export function renderLabels(
+//     labels,
+//     currentSampleIndex
+// ){
+
+//     if(
+//         !labels 
+//     ){
+//         return;
+//     }
+
+
+//     labels.items.forEach(item=>{
+
+//         item.label.set(
+//             "visible",
+//             false
+//         );
+
+//         if(
+//             currentSampleIndex >= item.sampleIndex
+//         ){
+
+//             item.label.set(
+//                 "visible",
+//                 true
+//             );
+
+//         } 
+        
+
+//     });
+
+// }
+
 export function renderLabels(
     labels,
-    currentSampleIndex
+    currentSampleIndex,
+    language,
+    mode = "passed"
 ){
 
-    if(
-        !labels 
-    ){
+    if (!labels) {
         return;
     }
 
+    labels.items.forEach(item => {
 
-    labels.items.forEach(item=>{
-
+        // ---- 文本：永远按当前语言刷新（与可见性无关）----
         item.label.set(
-            "visible",
-            false
+            "text",
+            getLabelText(item.data, language)
         );
 
-        if(
-            currentSampleIndex >= item.sampleIndex
-        ){
+        // ---- 可见性：按 mode 决定 ----
+        if (mode === "all") {
 
             item.label.set(
                 "visible",
                 true
             );
 
-        } 
-        
+        } else {
+
+            item.label.set(
+                "visible",
+                currentSampleIndex >= item.sampleIndex
+            );
+
+        }
 
     });
 

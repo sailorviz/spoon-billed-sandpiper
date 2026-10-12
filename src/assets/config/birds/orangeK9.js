@@ -1,8 +1,8 @@
 import { 
   narrativeTimeline,
-  overviewTimeline,
   animationTimeline,
-  annotationTimelines
+  annotationTimelines,
+  bubbleTimelines
  } from "../../data/timelineOrangeK9";
 
  import { narrative } from "../../narrative/orangeK9";
@@ -20,13 +20,16 @@ import {
             narrativeTimeline,
 
         overview:
-            overviewTimeline,
+            annotationTimelines.overview,
 
         animation:
             animationTimeline,
 
         annotation:
-            annotationTimelines
+            annotationTimelines,
+
+        bubble: 
+            bubbleTimelines            
 
     },
 

@@ -1,8 +1,27 @@
+.migration-ending-text{
+    width: 60%;
+    margin-bottom: 30vh;
+}
+
 .migration-section {
     position: relative;
 
     /* 整个章节比一屏高很多 */
-    height: 2000vh;
+    height: 2500vh;
+}
+
+.bird-selector {
+    position: absolute;
+    top: 2vh;
+    right: 2vw;
+    z-index: 10;
+
+    display: flex;
+    gap: 0.5rem;
+}
+
+.bird-selector-button {
+    cursor: pointer;
 }
 
 .migration-stickyContainer {

@@ -6,6 +6,8 @@ import { getAnimationState } from "../../utils/progress/getAnimationState";
 import { deriveAnnotationProgress } from "../../utils/progress/deriveAnnotationProgress";
 import { getAnnotationState } from "../../utils/progress/getAnnotationState";
 import { deriveTravelProgress } from "../../utils/progress/deriveTravelProgress";
+import { deriveBubbleProgress } from "../../utils/progress/deriveBubbleProgress";
+import { getBubbleState } from "../../utils/progress/getBubbleState";
 
 export function calculateStates(narrativeProgress, timeline){
     if (!narrativeProgress ||
@@ -76,6 +78,21 @@ export function calculateStates(narrativeProgress, timeline){
             annotationProgress,
             timeline.annotation
         );
+
+    // Bubble
+    const bubbleProgress =
+        deriveBubbleProgress(
+            animationProgress,
+            animationState
+        );
+
+    const bubbleState =
+        getBubbleState(
+            narrativeState,
+            animationState,
+            bubbleProgress,
+            timeline.bubble
+        );
     
 
     return {
@@ -91,6 +108,9 @@ export function calculateStates(narrativeProgress, timeline){
 
         annotationProgress,
         annotationState,
+
+        bubbleProgress,
+        bubbleState,
 
         travelProgress
 

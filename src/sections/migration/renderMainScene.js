@@ -4,7 +4,7 @@ import { getTotalDistance } from "../../utils/parameter_resolver/getTotalDistanc
 import { getTotalDays } from "../../utils/parameter_resolver/getTotalDays";
 
 import { renderNavBird } from "../../utils/render/renderNavBird";
-import { renderbubble } from "../../utils/render/renderBubble";
+import { renderBubble } from "../../utils/render/renderBubble";
 import { renderLabels } from "../../utils/render/renderLabels";
 import { renderPoints } from "../../utils/render/renderPoints";
 import { renderMigrationTrack } from "../../utils/render/renderMigrationTrack";
@@ -107,8 +107,9 @@ export function renderMainScene(
       state.travelProgress, 
       pointData);
 
-    renderbubble(
+    renderBubble(
       state.animationState,
+      state.bubbleState,
       bubbleLabel,
       distance,
       days,
@@ -159,22 +160,45 @@ export function renderMainScene(
   }
 
   // render labels
+  // if (mode.labels.mode === "all") {
+
+  //   labels.items.forEach(item=>{
+
+  //       item.label.set(
+  //           "visible",
+  //           true
+  //       );
+    
+  //   });
+
+  // } else if (mode.labels.mode === "passed") {
+    
+  //   renderLabels(labels, currentSampleIndex);
+
+  // }  
+
+  // render labels
   if (mode.labels.mode === "all") {
 
-    labels.items.forEach(item=>{
-
-        item.label.set(
-            "visible",
-            true
-        );
-    
-    });
+      renderLabels(
+          labels,
+          currentSampleIndex,
+          language,
+          "all"
+      );
 
   } else if (mode.labels.mode === "passed") {
-    
-    renderLabels(labels, currentSampleIndex);
 
-  }  
+      renderLabels(
+          labels,
+          currentSampleIndex,
+          language,
+          "passed"
+      );
+
+  }
+
+
 
   // render points
   if (mode.points.mode === "all") {

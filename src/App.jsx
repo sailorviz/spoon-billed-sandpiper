@@ -19,10 +19,10 @@ function App() {
       <ScrollForPopulation
         language={language}
       />
-      <ScrollForRinging
+      <ScrollForDisdinctionTimeline
         language={language}
       />
-      <ScrollForDisdinctionTimeline
+      <ScrollForRinging
         language={language}
       />
       <ScrollForMigration

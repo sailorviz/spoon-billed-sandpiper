@@ -56,8 +56,9 @@ import { renderAnnotationScene } from "./renderAnnotationScene";
 import {renderNavigationScene} from "./renderNavigationScene";
 import { renderMainScene } from "./renderMainScene";
 
-const Migration = forwardRef(({birdId}, ref) => {
-    const languageRef = useRef("en");
+const Migration = forwardRef(({birdId, language}, ref) => {
+    // 这里的传入的language是初始值，要时时变化，需要增加监控
+    const languageRef = useRef(language);
     const configRef = useRef(null);
     const migrationDataRef = useRef(null);
 
@@ -72,8 +73,10 @@ const Migration = forwardRef(({birdId}, ref) => {
 
     const birdSpriteRef = useRef(null);
     const birdDataItemRef = useRef(null);
-
-
+   
+    useEffect(() => {
+        languageRef.current = language;
+    },[language])
 
     function initMainScene() {
 
@@ -110,7 +113,8 @@ const Migration = forwardRef(({birdId}, ref) => {
             root,
             chart,
             migrationDataRef.current.pointData,
-            migrationDataRef.current.locationSampleMap
+            migrationDataRef.current.locationSampleMap,
+            languageRef.current
         );
 
         const lines = createFlightLines(

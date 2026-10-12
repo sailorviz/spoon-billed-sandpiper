@@ -6,6 +6,7 @@ import StickyBirds from "../sections/ringing/StickyBirds";
 import "../styles/ringing.css";
 
 import { ringing } from "../assets/narrative/ringing";
+import { ringingText } from "../assets/narrative/ringingBefore";
 
 
 export default function ScrollForRinging({ language }) {
@@ -79,10 +80,18 @@ export default function ScrollForRinging({ language }) {
 
         <section className="ringing-section">
 
+            <div className="ringing-ending-text">
+                <p>{ringingText[language].one}</p>
+            </div> 
+
+            <div className="ringing-ending-text">
+                <p>{ringingText[language].two}</p>
+            </div> 
+
+
             <div className="ringing-sticky-container">
                 <StickyBirds activeStep={activeStep}/>
             </div>
-
 
 
             <div className="ringing-scrolly-texts">
