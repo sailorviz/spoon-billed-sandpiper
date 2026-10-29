@@ -13,6 +13,7 @@ export default function ScrollForIntro({
 
     const scrollerRef = useRef(null);
     const introSectionRef = useRef(null);
+    const videoRefs = useRef([]);
 
     const [isIntroActive, setIsIntroActive] = useState(false);
     const [activeStep, setActiveStep] = useState(0);
@@ -42,6 +43,30 @@ export default function ScrollForIntro({
         };
 
     }, []);
+
+
+
+    useEffect(() => {
+
+        videoRefs.current.forEach((video, index) => {
+
+            if (!video) return;
+
+            if (index === activeStep) {
+
+                video.play().catch(() => {});
+
+            } else {
+
+                video.pause();
+
+            }
+
+        });
+
+    }, [activeStep]);
+
+
 
     useEffect(() => {
 
@@ -133,7 +158,29 @@ export default function ScrollForIntro({
                             loop
                             playsInline
                         /> */}
-                        {scene.video}
+                        {scene.image ? (
+                            <img
+                                src={scene.image}
+                                alt="Spoon-billed Sandpiper"
+                            />
+                        ) : (
+                            <video
+                                ref={(el) => {
+                                    videoRefs.current[index] = el;
+                                }}
+                                src={scene.video}
+                                muted={!soundEnabled || index !== activeStep}
+                                loop
+                                playsInline
+                                preload={index === activeStep ? "auto" : "none"}
+                            />
+                        )}
+
+                        {scene.credit && (
+                            <div className="media-credit">
+                                {scene.credit}
+                            </div>
+                        )}
 
                     </div>
 

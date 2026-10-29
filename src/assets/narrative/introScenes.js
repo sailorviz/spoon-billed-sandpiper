@@ -9,7 +9,8 @@ export const introScenes = [
             en: "The Spoon-billed Sandpiper, also known as the “Spoonie,” is a small waterbird that breeds along the coastal regions of the Kamchatka Peninsula in the Russian Far East. It is famous for its uniquely spoon-shaped bill for digging into its meals. As of 2026, there are fewer than 320 individuals left in the wild, making it even rarer than panda!Despite weighing less than an egg, this tiny bird takes on an incredible journey every year. Along with thousands of other migratory birds, it travels nearly 10,000 kilometers one way along the famous East Asian–Australasian Flyway, migrating from the cold northern breeding grounds to warmer regions in the south for the winter. It’s hard to imagine that such an extraordinary journey is accomplished by birds this tiny! Life is amazing! Now, let’s take a closer look at what makes the Spoon-billed Sandpiper such a special little bird."
         },
 
-        video: "video1"
+        image: "/videos/1-660936303-正面照.png",
+        credit: "Spoon-billed Sandpiper © Zichen Wei; Cornell Lab of Ornithology | Macaulay Library"
     },
 
     {
@@ -20,7 +21,9 @@ export const introScenes = [
             en: "An adult Spoon-billed Sandpiper is about 140 to 160 millimeters long — roughly the height of a 200-milliliter bottle of mineral water. Its wings can reach 98 to 106 millimeters in length on each side."
         },
 
-        video: "video2"
+        video: "/videos/2-653838310-body size.mp4",
+        credit: "Spoon-billed Sandpiper © KAUSTAV KHAN; Cornell Lab of Ornithology | Macaulay Library"
+
     },
 
     {
@@ -31,7 +34,8 @@ export const introScenes = [
             en: "The Spoon-billed Sandpiper’s most distinctive feature is, of course, its spoon-shaped bill. It measures around 19 to 24 millimeters long and can be up to 10 to 12 millimeters wide at its broadest point. Pretty adorable!"
         },
 
-        video: "video3"
+        video: "/videos/3-613822514-bill.mp4",
+        credit: "Spoon-billed Sandpiper © Andrew Spencer; Cornell Lab of Ornithology | Macaulay Library"
     },
 
     {
@@ -42,7 +46,8 @@ export const introScenes = [
             en: "Compared with the songs of some woodland birds, the Spoon-billed Sandpiper’s call is not exactly what you’d call beautiful (haha). If you’re not paying attention, you might even mistake it for the sound of insects or frogs. But for a bird living on tidal flats and wetlands, perhaps this inconspicuous little voice is also a form of protection."
         },
 
-        video: "video4"
+        video: "/videos/4-507082591-sound.mp4",
+        credit: "Spoon-billed Sandpiper © Tong Mu; Cornell Lab of Ornithology | Macaulay Library"
     },
 
     {
@@ -53,7 +58,8 @@ export const introScenes = [
             en: "Coastal tidal flats and wetlands are the Spoon-billed Sandpiper’s main habitats. Here, they feed on mosses and other small plants, insects such as mosquitoes, flies, and spiders, as well as small fish, shrimp, and shellfish in the water.When feeding in shallow water or mud, they use their signature “rice scoop” to rapidly sweep their bill from side to side through the mud — up to 180 times per minute — catching food while filtering out the mud and sediment. Again, that’s amazing!"
         },
 
-        video: "video5"
+        video: "/videos/5-656707590-habitat.mp4",
+        credit: "Spoon-billed Sandpiper © KAUSTAV KHAN; Cornell Lab of Ornithology | Macaulay Library"
     },
 
 ];
