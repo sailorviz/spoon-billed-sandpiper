@@ -225,6 +225,7 @@ export default function ScrollForIntro({
 
                       <div
                           className="scrolly-text"
+                          lang={language}
                       >
                           {scene.text[language]}
                       </div>

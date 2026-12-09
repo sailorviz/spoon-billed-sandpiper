@@ -49,15 +49,24 @@ export default function ScrollForMigration({language}) {
 
     return (
         <>
-            <div className="migration-ending-text">
+            <div 
+                className="migration-start-text"
+                lang={language}
+            >
                 <p>{migrationText[language].one}</p>
             </div> 
 
-            <div className="migration-ending-text">
+            <div 
+                className="migration-start-text"
+                lang={language}
+            >
                 <p>{migrationText[language].two}</p>
             </div>  
 
-            <div className="migration-ending-text">
+            <div 
+                className="migration-start-text"
+                lang={language}
+            >
                 <p>{migrationText[language].three}</p>
             </div>                       
 

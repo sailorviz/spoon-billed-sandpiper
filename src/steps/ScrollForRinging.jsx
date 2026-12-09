@@ -80,11 +80,17 @@ export default function ScrollForRinging({ language }) {
 
         <section className="ringing-section">
 
-            <div className="ringing-ending-text">
+            <div 
+                className="ringing-start-text"
+                lang={language}
+            >
                 <p>{ringingText[language].one}</p>
             </div> 
 
-            <div className="ringing-ending-text">
+            <div 
+                className="ringing-start-text"
+                lang={language}
+            >
                 <p>{ringingText[language].two}</p>
             </div> 
 
@@ -105,6 +111,7 @@ export default function ScrollForRinging({ language }) {
 
                       <div
                           className="ringing-scrolly-text"
+                          lang={language}
                       >
                           {scene.text[language]}
                       </div>

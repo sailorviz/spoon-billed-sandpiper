@@ -4,6 +4,13 @@
     /* 整个章节比一屏高很多 */
     height: auto;
     margin-bottom: 20vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content: center;
 }
 
 
@@ -30,7 +37,26 @@
 .population-text{
     margin-bottom: 20vh;
     margin-top: 20vh;
-    width: 60vw;
+    max-width: 45vw;
+
+    padding: 1.5vw 2vw;
+
+    background-color: rgb(255 255 255 / 0.5);
+
+    opacity: 1;
+
+    text-align: justify;
+    line-height: 1.7;
+}
+
+/* Chinese */
+.population-text[lang="zh"] {
+    text-indent: 2em;
+}
+
+/* English */
+.population-text[lang="en"] {
+    text-indent: 0;
 }
 
 

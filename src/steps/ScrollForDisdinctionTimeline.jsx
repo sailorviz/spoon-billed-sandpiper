@@ -132,11 +132,17 @@ export default function ScrollForDisdinctionTimeline({language}) {
 
             </section>    
 
-            <div className="extinction-ending-text">
+            <div 
+                className="extinction-ending-text"
+                lang={language}
+            >
                 <p>{extinctionText[language].one}</p>
             </div>
-
-            <div className="extinction-ending-text">
+            
+            <div 
+                className="extinction-ending-text"
+                lang={language}
+            >
                 <p>{extinctionText[language].two}</p>
             </div>            
         </>

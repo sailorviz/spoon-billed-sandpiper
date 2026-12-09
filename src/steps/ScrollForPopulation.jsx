@@ -14,7 +14,10 @@ export default function ScrollForPopulation({language}) {
 
         <section ref={sectionRef} className="population-section">
 
-            <div className="population-text">
+            <div 
+                className="population-text"
+                lang={language}
+            >
                 <p>{populationText[language].one}</p>
             </div>
 
@@ -22,7 +25,10 @@ export default function ScrollForPopulation({language}) {
                 ref={timelineRef} 
             />
 
-            <div className="population-text">
+            <div 
+                className="population-text"
+                lang={language}
+            >
                 <p>{populationText[language].two}</p>
             </div>
 

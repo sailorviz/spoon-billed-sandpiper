@@ -1,6 +1,29 @@
-.migration-ending-text{
-    width: 60%;
-    margin-bottom: 30vh;
+.migration-start-text{
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: center;
+
+    margin: 20vh auto;
+    max-width: 45vw;
+
+    padding: 1.5vw 2vw;
+
+    background-color: rgb(255 255 255 / 0.5);
+    opacity: 1;
+
+    text-align: justify;
+    line-height: 1.7;
+}
+
+/* Chinese */
+.migration-start-text[lang="zh"] {
+    text-indent: 2em;
+}
+
+/* English */
+.migration-start-text[lang="en"] {
+    text-indent: 0;
 }
 
 .migration-section {
@@ -72,14 +95,29 @@
 .migration-annotation-text{
 
     position:absolute;
-
     left:85%;
     top:50%;
-
     transform:
         translate(-50%, -50%);
 
     width:320px;
 
+    padding: 1.5vw 2vw;
+
+    opacity: 1;
+
+    text-align: justify;
+    line-height: 1.7;
+
+}
+
+/* Chinese */
+.migration-annotation-text[lang="zh"] {
+    text-indent: 2em;
+}
+
+/* English */
+.migration-annotation-text[lang="en"] {
+    text-indent: 0;
 }
 

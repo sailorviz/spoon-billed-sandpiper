@@ -76,6 +76,13 @@ const Migration = forwardRef(({birdId, language}, ref) => {
    
     useEffect(() => {
         languageRef.current = language;
+
+        const text = annotationDivRef.current
+            ?.querySelector(".migration-annotation-text");
+
+        if (text) {
+            text.lang = language;
+        }
     },[language])
 
     function initMainScene() {
@@ -227,6 +234,8 @@ const Migration = forwardRef(({birdId, language}, ref) => {
 
         text.className =
             "migration-annotation-text";
+        
+        text.lang = languageRef.current;
 
         text.innerHTML =
             "";

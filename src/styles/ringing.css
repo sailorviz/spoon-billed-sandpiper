@@ -5,9 +5,32 @@
     height: auto;
 }
 
-.ringing-ending-text{
-    width: 60%;
-    margin-bottom: 30vh;
+.ringing-start-text{
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: center;
+
+    margin: 20vh auto;
+    max-width: 45vw;
+
+    padding: 1.5vw 2vw;
+
+    background-color: rgb(255 255 255 / 0.5);
+    opacity: 1;
+
+    text-align: justify;
+    line-height: 1.7;
+}
+
+/* Chinese */
+.ringing-start-text[lang="zh"] {
+    text-indent: 2em;
+}
+
+/* English */
+.ringing-start-text[lang="en"] {
+    text-indent: 0;
 }
 
 /* =========================
@@ -595,12 +618,26 @@ scrolly texts
 }
 
 .ringing-scrolly-text {
-    max-width: 40vw;
+    max-width: 45vw;
 
     padding: 1.5vw 2vw;
 
-    background: white;
+    background-color: rgb(255 255 255 / 0.5);
 
     opacity: 1;
 
+    text-align: justify;
+    line-height: 1.7;
+
 }
+
+/* Chinese */
+.ringing-scrolly-text[lang="zh"] {
+    text-indent: 2em;
+}
+
+/* English */
+.ringing-scrolly-text[lang="en"] {
+    text-indent: 0;
+}
+
